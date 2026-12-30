@@ -1,0 +1,24 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PhoneManager</title>
+<style>*{box-sizing:border-box}body{margin:26px auto;padding:0 17px 50px;max-width:550px;font:16px/1.5 system-ui;color:#172646;background:#f2f5fb}b{color:#2053d6}section{padding:19px;margin:16px 0;border-radius:21px;background:white}h2{font-size:20px;margin:0 0 10px}p,ol{color:#536584}ol{padding-left:23px}li{margin:9px 0}textarea,button,label{display:block;border:0;border-radius:12px;padding:13px;width:100%;font:inherit}button,label{background:#2455d8;color:white;text-align:center;font-weight:600}textarea{background:#eef3fe;overflow-wrap:anywhere;word-break:break-all;margin:13px 0;font:15px monospace}#status{color:#10695c}small{font-size:13px;color:#526685}progress{width:100%}</style>
+<b>PhoneManager</b><h1>Компьютер на связи</h1>
+<section><h2>Проверить передачу</h2><p>Для проверки выбери один снимок. Для первой загрузки можно отметить сразу несколько файлов.</p><input type="file" multiple accept="image/*,video/*" id="pick" hidden><label for="pick">Выбрать и отправить на ПК</label><p id="status" role="status"></p><progress id="bar" hidden></progress><small>При отправке из Safari оставь эту страницу открытой. Для автоматической передачи используй «Команды».</small></section>
+<section><h2>Автоматически через «Команды»</h2><p>Скопируй этот адрес целиком, включая код. Он нужен только для приёма на твоём ПК.</p><textarea readonly rows="3" id="url"></textarea><button id="copy">Скопировать адрес</button>
+<ol><li>Открой «Команды» и создай новую команду.</li><li>Добавь «Найти фотографии». Для пробы ограничь результат одним фото, для ежедневного запуска поставь фильтр по дате за последние два дня.</li><li>Добавь «Повторить с каждым» для найденных фотографий.</li><li>Внутри повтора добавь «Получить содержимое URL». Вместо переменной в адресе вставь скопированную ссылку.</li><li>Раскрой параметры. Метод — <b>POST</b>, тело запроса — <b>Файл</b>. В качестве файла выбери переменную текущего элемента повтора.</li><li>Запусти команду вручную и разреши доступ к фото и локальной сети. После успешной проверки добавь автоматизацию при подключении зарядки или по времени и выбери «Запускать немедленно».</li></ol></section>
+<small>Только в доверенной домашней сети. Изображения и секретная ссылка передаются по HTTP без шифрования. Не делись ссылкой. Она не даёт возможности просматривать или удалять снимки на ПК.</small>
+<script>
+const $=id=>document.getElementById(id)
+$('url').value=location.origin+location.pathname
+$('copy').onclick=()=>{const e=$('url');e.focus();e.select();e.setSelectionRange(0,e.value.length);let ok=false;try{ok=document.execCommand('copy')}catch{}$('copy').textContent=ok?'Адрес скопирован':'Удерживай текст и выбери «Скопировать»'}
+$('pick').onchange=async ev=>{
+const input=ev.target,files=Array.from(input.files),bar=$('bar')
+if(!files.length)return
+input.disabled=true;bar.hidden=false;bar.value=0;bar.max=files.length
+let added=0,dup=0,bad=0,why=''
+for(let f of files){
+ $('status').textContent='Отправка '+(bar.value+1)+' из '+files.length
+ try{let r=await fetch(location.pathname,{method:'POST',body:f});if(r.status===201)added++;else if(r.status===200)dup++;else{bad++;why=r.status===415?'Формат не поддерживается.':r.status===507?'Недостаточно места на ПК.':'Проверь ссылку и приём на ПК.'}}catch{bad++;why='Нет связи с ПК.'}
+ bar.value++
+}
+$('status').textContent='Сохранено '+added+' · Уже на ПК '+dup+' · Ошибок '+bad+' '+why;input.value='';input.disabled=false
+}
+</script></html>

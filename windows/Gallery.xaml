@@ -1,0 +1,36 @@
+<Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Margin="22,16,22,14">
+<DockPanel><DockPanel DockPanel.Dock="Top"><TextBlock Name="Summary" Foreground="{DynamicResource Link}" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,8,8"/></DockPanel><Grid><Grid Name="Library"><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+<StackPanel><DockPanel><Button Name="Setup" Background="{DynamicResource Accent}" Foreground="White" DockPanel.Dock="Right" Content="Приём по Wi-Fi" VerticalAlignment="Center"/><Button Name="Folder" DockPanel.Dock="Right" Content="Папка" VerticalAlignment="Center"/><Button Name="Refresh" DockPanel.Dock="Right" Content="Обновить" VerticalAlignment="Center"/><TextBlock Text="Медиатека" FontSize="24" FontWeight="Bold"/></DockPanel>
+<TextBlock Name="Count" Foreground="{DynamicResource Muted}" Margin="0,5,0,20"/>
+<WrapPanel><Button Name="All" Content="Все"/><Button Name="Photos" Content="Фото"/><Button Name="Videos" Content="Видео"/><TextBox Name="Search" Width="145" Padding="9,7" Margin="4,0,8,8" BorderThickness="1" BorderBrush="{DynamicResource Line}" ToolTip="Поиск по имени файла или дате ДД.ММ.ГГГГ"/><TextBlock Text="Поиск по дате" FontSize="12" Foreground="{DynamicResource Muted}" VerticalAlignment="Center" Margin="0,0,0,8"/></WrapPanel>
+</StackPanel>
+<ScrollViewer Name="Scroll" Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"><WrapPanel Name="Tiles"/></ScrollViewer>
+<Border Name="Empty" Grid.Row="1" CornerRadius="18" Background="{DynamicResource Panel}" Margin="0,10,8,6" Padding="28">
+<StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" MaxWidth="530">
+<Viewbox Width="94" Height="70" HorizontalAlignment="Left"><Canvas Width="100" Height="72"><Path Fill="#DCE8FF" Data="M22,62 C-4,62 -4,27 18,25 C26,-6 70,-5 76,26 C103,24 105,62 81,62 Z"/><Path Stroke="{DynamicResource Accent}" StrokeThickness="5" Data="M49,51 L49,20 M35,34 L49,20 L63,34"/></Canvas></Viewbox>
+<TextBlock Name="EmptyTitle" Text="Фотографии с iPhone" FontSize="26" FontWeight="Bold" Margin="0,12,0,12"/>
+<TextBlock Name="Hint" Foreground="{DynamicResource Muted}" LineHeight="24" Margin="0,0,0,20"/>
+<WrapPanel><Button Name="Store" Foreground="White" Background="{DynamicResource Accent}" Content="Настроить приём"/><Button Name="Heif" Content="HEIF для Windows"/></WrapPanel></StackPanel></Border>
+<StackPanel Name="Pager" Grid.Row="2" Orientation="Horizontal" Margin="0,12,0,0"><Button Name="Prev" Content="← Назад"/><TextBlock Name="Page" Margin="9,8,16,0"/><Button Name="Next" Content="Далее →"/></StackPanel>
+</Grid>
+<ScrollViewer Name="SetupPanel" VerticalScrollBarVisibility="Auto" Visibility="Collapsed"><StackPanel Margin="0,0,6,0">
+<DockPanel><Button Name="ToLibrary" Content="В медиатеку" DockPanel.Dock="Right"/><TextBlock Text="Фото по Wi-Fi" FontSize="25" FontWeight="Bold"/></DockPanel>
+<Border CornerRadius="16" Background="{DynamicResource Panel}" Padding="18" Margin="0,8,0,10"><StackPanel>
+<TextBlock Name="Location" TextWrapping="Wrap" Margin="0,0,0,12"/>
+<WrapPanel><Button Name="Pick" Content="Выбрать папку"/><ComboBox Name="Networks" MinWidth="150" Padding="8" Margin="0,0,8,8"/><Button Name="Rescan" Content="Обновить IP"/><Button Name="Run" Background="{DynamicResource Accent}" Foreground="White" Content="Включить приём"/></WrapPanel>
+<TextBlock Text="Только для доверенной домашней сети. Передача по HTTP без шифрования. Ссылка разрешает загрузку в эту папку, без чтения и удаления." TextWrapping="Wrap" Foreground="{DynamicResource Warning}" FontSize="13" Margin="0,4,0,8"/>
+<TextBlock Name="Status" TextWrapping="Wrap" FontWeight="SemiBold" Foreground="{DynamicResource Success}"/>
+</StackPanel></Border>
+<Border Background="{DynamicResource Panel}" Padding="18" CornerRadius="16"><DockPanel>
+<Image Name="Qr" DockPanel.Dock="Left" Width="198" Height="198" Margin="0,0,15,0" Visibility="Collapsed"/>
+<StackPanel VerticalAlignment="Center"><TextBlock Text="На iPhone" FontWeight="Bold" FontSize="19"/>
+<TextBlock TextWrapping="Wrap" Margin="0,7,0,10" LineHeight="23" Text="1. Подключись к домашнему Wi-Fi.&#10;2. После включения приёма отсканируй QR-код камерой.&#10;3. Отправь один снимок для проверки. Ниже на странице есть адрес и шаги для автозагрузки через «Команды»."/>
+<WrapPanel><Button Name="Copy" Content="Копировать адрес" IsEnabled="False"/><Button Name="Rotate" Content="Сменить ссылку"/></WrapPanel>
+<TextBlock Name="HintUrl" TextWrapping="Wrap" FontSize="13" Foreground="{DynamicResource Muted}"/></StackPanel></DockPanel></Border>
+<TextBlock Margin="0,10" Foreground="{DynamicResource Muted}" TextWrapping="Wrap" Text="Приём работает, пока PhoneManager открыт, в том числе в трее. Если IP изменился, обнови адрес в команде."/>
+</StackPanel></ScrollViewer>
+<Grid Name="Viewer" Visibility="Collapsed" Background="#13243B">
+<DockPanel Margin="12"><DockPanel DockPanel.Dock="Top"><Button Name="ClosePhoto" Content="Закрыть" DockPanel.Dock="Right"/><Button Name="DefaultOpen" DockPanel.Dock="Right" Content="Открыть в Windows"/><TextBlock Name="Caption" Foreground="White" VerticalAlignment="Center" Margin="4,0,0,8"/></DockPanel><Grid>
+<Image Name="Picture" Stretch="Uniform"/><TextBlock Name="Missing" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" TextWrapping="Wrap" MaxWidth="420" Text="Для видео или неподдерживаемого формата нажми «Открыть в Windows». Внешний просмотрщик не защищён от захвата экрана."/>
+</Grid></DockPanel></Grid>
+</Grid></DockPanel></Grid>

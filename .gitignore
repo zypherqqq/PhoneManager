@@ -1,0 +1,10 @@
+*.jks
+*.keystore
+*.pass
+*.ini
+*.bin
+*.exe
+*.apk
+*.idsig
+sdk/
+local.properties
